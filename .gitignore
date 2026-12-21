@@ -1,0 +1,9 @@
+.env
+.env.*
+!.env.example
+*.key
+*token*.txt
+data/live/
+node_modules/
+__pycache__/
+.frames/
