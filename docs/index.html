@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://openrouter.ai; img-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Token (AIT)</title>
+  <link rel="canonical" href="https://xavier34s.github.io/ai-token/">
+  <meta property="og:url" content="https://xavier34s.github.io/ai-token/">
+<meta name="description" content="One unit of account for every AI model. 1 AIT is the price of one million average tokens.">
+<meta property="og:title" content="AI Token (AIT)">
+<meta property="og:description" content="One unit of account for every AI model. 1 AIT is the price of one million average tokens.">
+<meta property="og:image" content="https://xavier34s.github.io/ai-token/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="coin.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="wrap top">
+  <a class="brand" href="./"><img src="coin.png" alt="">AI Token</a>
+  <nav><a href="#chat">Chat</a><a href="#prices">Prices</a><a href="#pay">How it works</a><a href="#index">The index</a><a href="https://github.com/xavier34s/ai-token">GitHub</a></nav>
+</header>
+<main>
+  <div class="wrap hero">
+    <h1>One unit of account for every AI model</h1>
+    <p>Every lab bills in its own prices. AIT puts them on one scale: 1 AIT is what one million tokens cost on average across the major labs.</p>
+    <canvas id="coin" role="img" aria-label="Threads of light run from every lab in the index into the AIT coin, one for each of its models"></canvas>
+    <div class="rate num" id="rate">Loading today's index</div>
+    <div class="actions"><a class="btn main" href="#chat">Use it with your key</a><a class="btn" href="#prices">Compare models</a></div>
+  </div>
+
+  <section id="chat"><div class="wrap">
+    <h2>Use it with your own key</h2>
+    <p class="intro">One budget for every model. Set it in AIT, switch models whenever you like and see what each answer costs. You need a key from <a href="https://openrouter.ai/keys">OpenRouter</a>, which bills your account as usual. For your own apps and agents, <a href="https://github.com/xavier34s/ai-token#one-key-for-every-app">run the gateway</a>.</p>
+    <form id="chat-form" class="chat" novalidate>
+      <div class="setup">
+        <label>Your OpenRouter key<input id="chat-key" type="password" autocomplete="off" spellcheck="false" placeholder="sk-or-"></label>
+        <p class="muted small">Goes from your browser straight to OpenRouter. This page does not store it, and it is gone when you close the tab.</p>
+        <label>Model<select id="chat-model"></select></label>
+        <div class="two"><label>Budget in AIT<input id="chat-budget" type="number" min="0.01" step="0.01" value="1"></label><label>Answer limit in tokens<input id="chat-max" type="number" min="1" step="100" value="2000"></label></div>
+        <p class="muted small num" id="chat-left">The budget starts with your first message.</p>
+        <button type="button" id="chat-reset">Start over</button>
+      </div>
+      <div class="book talk">
+        <div id="chat-log" role="log" tabindex="0" aria-label="Conversation"><p class="muted" id="chat-empty">Ask something. The most it can cost is set aside first, then only the tokens used are charged to your budget.</p></div>
+        <div class="write"><textarea id="chat-prompt" rows="2" aria-label="Your message" placeholder="Your message"></textarea><button class="main" id="chat-send">Send</button></div>
+      </div>
+    </form>
+  </div></section>
+
+  <section id="prices"><div class="wrap">
+    <h2>What a job costs in AIT</h2>
+    <p class="intro">Set the size of the job. The list starts with the newest model of each lab in the index. Search to reach the rest. Each step to the right on the scale is ten times the price.</p>
+    <div class="controls">
+      <label>Prompt tokens<input id="in" type="number" min="0" step="1000" value="200000"></label>
+      <label>Answer tokens<input id="out" type="number" min="0" step="1000" value="50000"></label>
+      <label class="grow">Find a model<input id="find" type="search" placeholder="claude, gpt, qwen"></label>
+    </div>
+    <div id="models"></div>
+    <p class="muted" id="count"></p>
+  </div></section>
+
+  <section id="pay"><div class="wrap">
+    <h2>See how a payment works</h2>
+    <p class="intro">Real keys, real signatures and the real ledger code, all in this tab. The units are test AIT and the model call is simulated.</p>
+    <div class="pay">
+      <ol class="steps">
+        <li><div><h3>Get test AIT</h3><p>Creates your wallet and sends it 5 test AIT.</p></div><button data-step="0" class="main">Get 5 AIT</button></li>
+        <li><div><h3>Set aside a maximum</h3><p id="holdtext">You sign how much one request may cost.</p></div><button data-step="1" disabled>Sign hold</button></li>
+        <li><div><h3>Pay for what was used</h3><p>The gateway books the metered tokens. The rest comes back.</p></div><button data-step="2" disabled>Settle</button></li>
+        <li><div><h3>Check the ledger</h3><p>Replays every entry from the start.</p></div><button data-step="3" disabled>Verify</button></li>
+        <li><div><h3>Cheat</h3><p>Lowers the settled amount in a copy, then verifies the copy.</p></div><button data-step="4" disabled>Change entry</button></li>
+      </ol>
+      <div class="book">
+        <div class="balances num"><div><span>You</span><b id="b-you">0.00</b></div><div><span>On hold</span><b id="b-hold">0.00</b></div><div><span>Gateway</span><b id="b-gate">0.00</b></div></div>
+        <div id="entries"><p class="muted" style="padding-top:18px">Get test AIT to write the first entries.</p></div>
+        <div id="verdict" role="status"></div>
+      </div>
+    </div>
+  </div></section>
+
+  <section id="index"><div class="wrap how">
+    <div>
+      <h2>The index</h2>
+      <p class="intro" style="margin-bottom:0">Every lab with at least five priced text models is in. Each model counts as three prompt tokens per answer token. Each lab counts once, with its median price. The index is the geometric mean of those medians.</p>
+      <p class="muted">So no lab can move AIT by listing more models, and one extreme price barely matters. A script recomputes it every day from the public OpenRouter catalog, and <a href="index.json">the full input is published</a> with it.</p>
+    </div>
+    <table class="num"><thead><tr><th>Lab</th><th>Models</th><th>Median, USD per 1M</th><th>In AIT</th></tr></thead><tbody id="labs"></tbody></table>
+  </div></section>
+</main>
+<footer><div class="wrap"><p>AIT is a reference implementation with test units. It is not for sale, has no market value and is not issued on any blockchain. Lab and model names belong to their owners, none of whom are affiliated with this project.</p></div></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
