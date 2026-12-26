@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><title>README scenes</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&display=swap">
+<style>body{margin:0;background:#0b0b0c}canvas{display:block}</style><canvas id="c"></canvas>
+<script type="module">
+import * as scenes from './scenes.js';
+const index = await (await fetch('../index.json')).json(), name = new URLSearchParams(location.search).get('s') ?? 'banner';
+await Promise.all(['expanded 550 60px', '400 26px', '550 26px', '600 20px', '700 60px'].map(f => document.fonts.load(f + ' Archivo')));
+const c = document.querySelector('#c'), scene = scenes[name](index); [c.width, c.height] = scene.size;
+const x = c.getContext('2d');
+window.draw = p => { x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.fillStyle = '#0b0b0c'; x.fillRect(0, 0, c.width, c.height); scene.draw(x, p); };
+draw(scene.still ?? 0); window.still = scene.still ?? 0; window.ready = true;
+if (new URLSearchParams(location.search).has('play')) { const f = t => { draw(t / 8000 % 1); requestAnimationFrame(f); }; f(0); }
+</script>
