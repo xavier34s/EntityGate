@@ -14,8 +14,6 @@ Every AI lab bills in its own prices, and every model has two of them. **AI Toke
 
 > **1 AIT is what one million tokens cost on average across the major AI labs.**
 
-**Status: experimental.** AIT is a unit of account and a local test ledger, not a cryptocurrency. It has no market value, is not for sale, and the code is a working prototype rather than production infrastructure.
-
 A model that costs 2 AIT per million tokens is twice as expensive as the average, a model at 0.1 AIT is ten times
 cheaper. The same unit works as money: hold a balance in AIT, sign a spending limit, and pay any model in the index
 from that one balance.
