@@ -229,6 +229,10 @@ See [SECURITY.md](SECURITY.md) for the threat model and how to report a problem.
 
 See [CHANGELOG.md](CHANGELOG.md).
 
+## Maintainer
+
+Maintained by [Owen Marsh](https://github.com/xavier34s).
+
 ## License
 
 [MIT](LICENSE)
