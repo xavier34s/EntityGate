@@ -1,5 +1,5 @@
 {
- "date": "2026-12-28",
+ "date": "2026-12-29",
  "source": "https://openrouter.ai/api/v1/models",
  "usd": 0.90140374,
  "labs": [
@@ -393,8 +393,8 @@
    "id": "cognitivecomputations/dolphin-mistral-24b-venice-edition",
    "name": "Uncensored",
    "lab": "cognitivecomputations",
-   "in": 0.2,
-   "out": 0.9,
+   "in": 0.1,
+   "out": 0.45,
    "created": 1752094966
   },
   {
@@ -553,8 +553,8 @@
    "id": "deepseek/deepseek-v4.1-flash-1214",
    "name": "DeepSeek V4.1 Flash 1214",
    "lab": "deepseek",
-   "in": 0.02,
-   "out": 0.1,
+   "in": 0.015,
+   "out": 0.06,
    "created": 1797250980
   },
   {
@@ -801,8 +801,8 @@
    "id": "google/gemma-4-31b-it",
    "name": "Gemma 4 31B",
    "lab": "google",
-   "in": 0.08,
-   "out": 0.133,
+   "in": 0.083,
+   "out": 0.139,
    "created": 1775148486
   },
   {
@@ -1905,8 +1905,8 @@
    "id": "qwen/qwen3-235b-a22b-2507",
    "name": "Qwen3 235B A22B Instruct 2507",
    "lab": "qwen",
-   "in": 0.14,
-   "out": 0.8,
+   "in": 0.09,
+   "out": 0.55,
    "created": 1753119555
   },
   {
@@ -2393,8 +2393,8 @@
    "id": "thinkingmachines/inkling-2-small",
    "name": "Inkling 2 Small",
    "lab": "thinkingmachines",
-   "in": 0.15,
-   "out": 0.5,
+   "in": 0.19,
+   "out": 1.5,
    "created": 1794261847
   },
   {
