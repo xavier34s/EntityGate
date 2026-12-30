@@ -1,7 +1,7 @@
 {
- "date": "2026-12-29",
+ "date": "2026-12-30",
  "source": "https://openrouter.ai/api/v1/models",
- "usd": 0.90140374,
+ "usd": 0.89698023,
  "labs": [
   {
    "lab": "openai",
@@ -41,7 +41,7 @@
   {
    "lab": "z-ai",
    "models": 15,
-   "median": 0.8375
+   "median": 0.7375
   },
   {
    "lab": "aion-labs",
@@ -56,7 +56,7 @@
   {
    "lab": "tencent",
    "models": 6,
-   "median": 0.10325
+   "median": 0.108375
   },
   {
    "lab": "x-ai",
@@ -521,8 +521,8 @@
    "id": "deepseek/deepseek-v4-pro",
    "name": "DeepSeek V4 Pro 0423",
    "lab": "deepseek",
-   "in": 0.89,
-   "out": 1.5069,
+   "in": 0.9,
+   "out": 1.7,
    "created": 1777000679
   },
   {
@@ -553,8 +553,8 @@
    "id": "deepseek/deepseek-v4.1-flash-1214",
    "name": "DeepSeek V4.1 Flash 1214",
    "lab": "deepseek",
-   "in": 0.015,
-   "out": 0.06,
+   "in": 0.15,
+   "out": 0.6,
    "created": 1797250980
   },
   {
@@ -793,16 +793,16 @@
    "id": "google/gemma-4-26b-a4b-it",
    "name": "Gemma 4 26B A4B ",
    "lab": "google",
-   "in": 0.075,
-   "out": 0.225,
+   "in": 0.0455,
+   "out": 0.221,
    "created": 1775227989
   },
   {
    "id": "google/gemma-4-31b-it",
    "name": "Gemma 4 31B",
    "lab": "google",
-   "in": 0.083,
-   "out": 0.139,
+   "in": 0.061,
+   "out": 0.103,
    "created": 1775148486
   },
   {
@@ -1065,8 +1065,8 @@
    "id": "minimax/minimax-m3.1-flash",
    "name": "MiniMax M3.1 Flash",
    "lab": "minimax",
-   "in": 0.075,
-   "out": 0.3,
+   "in": 0.15,
+   "out": 0.6,
    "created": 1792379569
   },
   {
@@ -1921,8 +1921,8 @@
    "id": "qwen/qwen3-30b-a3b-instruct-2507",
    "name": "Qwen3 30B A3B Instruct 2507",
    "lab": "qwen",
-   "in": 0.09,
-   "out": 0.3,
+   "in": 0.1,
+   "out": 0.32,
    "created": 1753806965
   },
   {
@@ -2169,8 +2169,8 @@
    "id": "qwen/qwen4-35b-a3b",
    "name": "Qwen4 35B A3B",
    "lab": "qwen",
-   "in": 0.02,
-   "out": 0.15,
+   "in": 0.06,
+   "out": 0.36,
    "created": 1796350868
   },
   {
@@ -2337,8 +2337,8 @@
    "id": "tencent/hy4-flash",
    "name": "Hy4 flash",
    "lab": "tencent",
-   "in": 0.035,
-   "out": 0.1405,
+   "in": 0.05,
+   "out": 0.2,
    "created": 1794838706
   },
   {
@@ -2577,16 +2577,16 @@
    "id": "z-ai/glm-5.2",
    "name": "GLM 5.2",
    "lab": "z-ai",
-   "in": 0.62,
-   "out": 2.42,
+   "in": 0.065,
+   "out": 5.2,
    "created": 1781631930
   },
   {
    "id": "z-ai/glm-5.3",
    "name": "GLM 5.3",
    "lab": "z-ai",
-   "in": 0.45,
-   "out": 2,
+   "in": 0.0774,
+   "out": 1.554,
    "created": 1787086655
   },
   {
